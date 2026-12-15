@@ -73,7 +73,7 @@
     const VIBES = ['간단하게', '든든하게', '매콤하게', '자취요리', '술안주', '건강식'];
     const MODELS = [
       'gemini-3.8-flash',
-      'gemini-2.5-flash',
+      'gemini-3.5-flash-lite',
       'gemini-2.5-pro',
       'gemini-2.0-flash'
     ];
@@ -510,7 +510,7 @@
       if (!apiKey || !apiKey.trim()) {
         throw new Error('Gemini API 키가 설정되지 않았습니다. [설정] 탭에서 API 키를 입력해 주세요.');
       }
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(String(model || 'gemini-2.5-flash').trim())}:generateContent?key=${encodeURIComponent(String(apiKey || '').trim())}`;
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(String(model || 'gemini-3.5-flash-lite').trim())}:generateContent?key=${encodeURIComponent(String(apiKey || '').trim())}`;
 
       const body = {
         systemInstruction: {
@@ -569,7 +569,7 @@
       if (!apiKey || !apiKey.trim()) {
         throw new Error('API 키를 먼저 입력해 주세요.');
       }
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(String(model || 'gemini-2.5-flash').trim())}:generateContent?key=${encodeURIComponent(String(apiKey || '').trim())}`;
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(String(model || 'gemini-3.5-flash-lite').trim())}:generateContent?key=${encodeURIComponent(String(apiKey || '').trim())}`;
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -656,7 +656,7 @@
       const [groceryItems, setGroceryItems] = useState(() => safeLoad(STORAGE_KEYS.GROCERY, []));
       const [settings, setSettings] = useState(() => safeLoad(STORAGE_KEYS.SETTINGS, {
         apiKey: '',
-        model: 'gemini-3.5-flash-lite',
+        model: 'gemini-3.8-flash',
         pantry: DEFAULT_PANTRY,
         theme: 'light' // light | dark | system
       }));
