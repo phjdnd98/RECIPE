@@ -1957,7 +1957,7 @@
       });
 
       document.getElementById("btnCustomServing").onclick = () => {
-        openNumberPromptModal("인분 수 직접 입력 (정수)", state.createServings, (val) => {
+        openNumberPromptModal("인원 수 직접 입력", state.createServings, (val) => {
           state.createServings = Math.max(1, Math.round(val));
           saveState();
           renderMain();
